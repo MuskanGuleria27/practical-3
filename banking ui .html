@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Banking UI</title>
+    <style>
+        body {
+            background-color: #eee;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .outer-wrapper {
+            padding: 10px;
+            border: 3px solid #28a745;
+            border-radius: 16px;
+            background-color: #fff;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .card {
+            width: 320px;
+            background-color: #fff;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            border-radius: 12px;
+        }
+
+        .balance {
+            background-color: #d4edda;
+            color: #155724;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 2px solid #28a745;
+        }
+
+        .input-group {
+            display: flex;
+            width: 100%;
+            gap: 10px;
+        }
+
+        input[type="number"] {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 0;
+            font-size: 16px;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        #dep {
+            background-color: #28a745;
+        }
+
+        #wid {
+            background-color: #dc3545;
+        }
+
+        button:hover {
+            opacity: 0.95;
+            transform: scale(1.02);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .history {
+            width: 100%;
+            max-height: 150px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .history h4 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .history ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .history li {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="outer-wrapper">
+        <div class="card">
+            <div class="balance" id="balanceDisplay">$0.00</div>
+
+            <div class="input-group">
+                <input type="number" id="amount" placeholder="Enter amount" />
+            </div>
+
+            <div class="input-group">
+                <button id="dep">Deposit</button>
+                <button id="wid">Withdraw</button>
+            </div>
+
+            <div class="history">
+                <h4>Transaction History</h4>
+                <ul id="historyList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let balance = 0;
+        const balanceDisplay = document.getElementById("balanceDisplay");
+        const amountInput = document.getElementById("amount");
+        const depositBtn = document.getElementById("dep");
+        const withdrawBtn = document.getElementById("wid");
+        const historyList = document.getElementById("historyList");
+
+        function updateDisplay() {
+            balanceDisplay.textContent = `$${balance.toFixed(2)}`;
+        }
+
+        function addHistory(action, value) {
+            const li = document.createElement("li");
+            const sign = action === "Deposit" ? "+" : "-";
+            const color = action === "Deposit" ? "green" : "red";
+            li.style.color = color;
+            li.textContent = `${action}: ${sign}$${value.toFixed(2)}`;
+            historyList.insertBefore(li, historyList.firstChild);
+        }
+
+        depositBtn.addEventListener("click", () => {
+            const value = parseFloat(amountInput.value);
+            if (!isNaN(value) && value > 0) {
+                balance += value;
+                updateDisplay();
+                addHistory("Deposit", value);
+                amountInput.value = "";
+            } else {
+                alert("Enter a valid amount to deposit.");
+            }
+        });
+
+        withdrawBtn.addEventListener("click", () => {
+            const value = parseFloat(amountInput.value);
+            if (!isNaN(value) && value > 0) {
+                if (value <= balance) {
+                    balance -= value;
+                    updateDisplay();
+                    addHistory("Withdraw", value);
+                    amountInput.value = "";
+                } else {
+                    alert("Insufficient balance.");
+                }
+            } else {
+                alert("Enter a valid amount to withdraw.");
+            }
+        });
+
+        updateDisplay();
+    </script>
+</body>
+
+</html>
